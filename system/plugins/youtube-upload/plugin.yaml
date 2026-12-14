@@ -1,0 +1,17 @@
+name: YouTube Đăng Video (Data API v3)
+name_en: "YouTube Video Upload (Data API v3)"
+slug: youtube-upload
+version: 1.0.0
+description: Đăng (upload) video lên YouTube, đổi thumbnail, cập nhật tiêu đề/mô tả/chế độ hiển thị, xem danh sách video và thông tin kênh qua YouTube Data API v3. Dùng thông tin OAuth2 của kết nối "YouTube Đăng Video".
+description_en: "Upload videos to YouTube, set custom thumbnails, update title/description/privacy, list channel videos and inspect channel info via YouTube Data API v3. Uses OAuth2 credentials from the \"YouTube Video Upload\" connection."
+author: Fux Manager (bundled)
+enabled: true
+min_mode: full
+tools:
+  - yt_channel_info
+  - yt_list_videos
+  - yt_upload_video
+  - yt_update_video
+  - yt_set_thumbnail
+  - yt_delete_video
+hooks: []

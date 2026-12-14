@@ -1,0 +1,19 @@
+name: Shopee Bán Hàng (Open API v2)
+name_en: "Shopee Seller (Open API v2)"
+slug: shopee-seller
+version: 1.0.0
+description: Quản lý gian hàng Shopee qua Shopee Open Platform API v2 - xem thông tin shop, liệt kê/đăng/cập nhật sản phẩm, cập nhật giá và tồn kho, tải ảnh sản phẩm, xem đơn hàng và xác nhận giao hàng. Dùng thông tin của kết nối "Shopee Bán Hàng".
+description_en: "Manage your Shopee store via Shopee Open Platform API v2: shop info, list/create/update products, update price & stock, upload product images, list orders and arrange shipment. Uses credentials from the \"Shopee Seller\" connection."
+author: Fux Manager (bundled)
+enabled: true
+min_mode: full
+tools:
+  - shopee_shop_info
+  - shopee_list_products
+  - shopee_upload_image
+  - shopee_create_product
+  - shopee_update_product
+  - shopee_list_orders
+  - shopee_ship_order
+  - shopee_refresh_token
+hooks: []

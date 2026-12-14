@@ -713,7 +713,7 @@
         icon: "link",
         items: [
           { page: "models", icon: "cpu", tag: "12 Providers", name: "Swappable AI Models", desc: "Switch between Claude Code, ChatGPT (Codex), Grok Build, Antigravity CLI, OpenRouter, OpenAI, Anthropic, Gemini, Groq, Ollama Cloud/Local, and OpenAI-compatible APIs without losing memory or tools." },
-          { page: "mcp", icon: "plug", tag: "MCP Hub", name: "External Connections & Real Data", desc: "Connect POS, ads, calendar, email, Zalo, Substack, Shopify, and custom MCP servers with multi-account support and 3-tier permission enforcement." },
+          { page: "mcp", icon: "plug", tag: "MCP + Native", name: "External Connections, YouTube, Shopee & TikTok", desc: "Connect Facebook Pages, YouTube Video Upload, Shopee Seller, TikTok Shop & Affiliate, POS, ads, calendar, email, Zalo, Substack, Shopify, and custom MCP servers with 3-tier permission enforcement." },
           { page: "channels", icon: "send", tag: "Omnichannel", name: "Messaging Channels", desc: "Chat with Fux Manager from Telegram, Zalo Bot, Personal Zalo (QR), Slack, WhatsApp, and CLI." },
           { page: "packs", icon: "package", tag: "Extensions", name: "Extension Store", desc: "One-click install for ready-made connectors, skills, and workflow packs." },
         ]
@@ -772,7 +772,7 @@
         icon: "link",
         items: [
           { page: "models", icon: "cpu", tag: "12 Nhà cung cấp", name: "Đổi bộ não AI linh hoạt", desc: "Hỗ trợ Claude Code, ChatGPT (Codex), Grok Build, Antigravity CLI, OpenRouter, OpenAI, Anthropic, Gemini, Groq, Ollama Cloud/Local và OpenAI-compatible — đổi model không mất dữ liệu hay công cụ." },
-          { page: "mcp", icon: "plug", tag: "MCP Hub", name: "Kết nối dịch vụ ngoài & Số liệu thật", desc: "Đấu nối POS, quảng cáo, lịch, email, Zalo, Substack, Shopify... hỗ trợ đa tài khoản và 3 mức phân quyền cưỡng chế." },
+          { page: "mcp", icon: "plug", tag: "MCP + Native", name: "Kết nối dịch vụ ngoài, YouTube, Shopee & TikTok", desc: "Đấu nối Facebook Fanpage, YouTube Đăng Video, Shopee Bán Hàng, TikTok Shop & Affiliate, POS, quảng cáo, lịch, email, Zalo, Substack, Shopify... với 3 mức phân quyền cưỡng chế." },
           { page: "channels", icon: "send", tag: "Đa kênh", name: "Kênh giao tiếp", desc: "Nhắn tin & gửi file với Fux Manager qua Telegram, Zalo Bot, Zalo cá nhân (QR), Slack, WhatsApp và CLI terminal." },
           { page: "packs", icon: "package", tag: "Kho gói", name: "Kho cài đặt mở rộng (Store)", desc: "Cài đặt nhanh các connector, skill và gói chức năng mẫu chỉ với một cú bấm." },
         ]

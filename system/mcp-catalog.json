@@ -722,6 +722,88 @@
       "purge_warning": "Xoá kết nối này là mất phiên Google đã dán. Muốn dùng lại phải lấy lại cookie từ trình duyệt một lần nữa.",
       "risk": "Kết nối này dùng COOKIE PHIÊN Google, credential tương đương đang đăng nhập tài khoản Google của bạn, không phải OAuth giới hạn phạm vi như Gmail hay Lịch.\n\nMức Chỉ đọc: liệt kê notebook, đọc nguồn, xem trạng thái. Không đụng gì.\n\nMức Ghi nháp: thêm quyền tạo notebook, thêm nguồn, lưu ghi chú, hỏi đáp trong notebook và tạo tóm tắt/audio ở Studio - những thứ này tiêu quota NotebookLM của bạn.\n\nMức Toàn quyền: thêm quyền XOÁ notebook, xoá nguồn, và CHIA SẺ notebook cho người khác. Chia sẻ nhầm thì gỡ lại được nhưng người ta đã đọc rồi, nên nó nằm ở mức cao nhất.\n\nnotebooklm-py là thư viện KHÔNG chính thức, chạy trên giao thức nội bộ của NotebookLM. Google đổi giao thức lúc nào cũng có thể làm kết nối này gãy.",
       "rate_limit": { "calls_per_min": 20 }
+    },
+    {
+      "id": "youtube-upload",
+      "name": "YouTube Đăng Video (Data API v3)",
+      "icon": "video",
+      "category": "Marketing",
+      "description": "Đăng (upload) video trực tiếp lên kênh YouTube, đặt thumbnail, cập nhật tiêu đề/mô tả/chế độ hiển thị và quản lý danh sách video qua YouTube Data API v3 (plugin native tích hợp sẵn).",
+      "status": "ready",
+      "transport": "plugin",
+      "auth": {
+        "type": "apikey",
+        "fields": [
+          { "key": "client_id", "label": "Google OAuth Client ID", "placeholder": "Ví dụ: 123456-xxx.apps.googleusercontent.com" },
+          { "key": "client_secret", "label": "Google OAuth Client Secret", "placeholder": "GOCSPX-..." },
+          { "key": "refresh_token", "label": "OAuth Refresh Token", "placeholder": "1//0g..." }
+        ],
+        "guide": "Làm 1 lần trên Google Cloud Console:\n1. Tạo project → bật YouTube Data API v3.\n2. Tạo OAuth 2.0 Client ID (Web/Desktop) và lấy Refresh Token với scope https://www.googleapis.com/auth/youtube.upload và https://www.googleapis.com/auth/youtube (có thể dùng OAuth 2.0 Playground của Google).\n3. Dán Client ID, Client Secret và Refresh Token vào đây rồi bấm Kết nối.",
+        "guide_url": "https://developers.google.com/youtube/v3/guides/uploading_a_video"
+      },
+      "tool_meta": {
+        "read": ["yt_channel_info", "yt_list_videos"],
+        "write": ["yt_update_video", "yt_set_thumbnail"],
+        "danger": ["yt_upload_video", "yt_delete_video"]
+      },
+      "default_perm": "full",
+      "risk": "Mức Chỉ đọc: chỉ xem thông tin kênh và danh sách video.\n\nMức Toàn quyền: cho phép upload video thật (mặc định đặt private cho an toàn), đổi thumbnail, sửa thông tin hoặc xoá video trên kênh YouTube của bạn."
+    },
+    {
+      "id": "shopee-seller",
+      "name": "Shopee Bán Hàng (Open API v2)",
+      "icon": "shopping-bag",
+      "category": "Bán hàng",
+      "description": "Quản lý gian hàng Shopee trực tiếp qua Shopee Open Platform API v2: xem thông tin shop, liệt kê/đăng/sửa sản phẩm, cập nhật giá & tồn kho, tải ảnh sản phẩm, xem đơn hàng và xác nhận giao hàng.",
+      "status": "ready",
+      "transport": "plugin",
+      "auth": {
+        "type": "apikey",
+        "fields": [
+          { "key": "partner_id", "label": "Partner ID", "placeholder": "Ví dụ: 2001234" },
+          { "key": "partner_key", "label": "Partner Key (Secret)", "placeholder": "Dán Partner Key..." },
+          { "key": "shop_id", "label": "Shop ID", "placeholder": "Ví dụ: 123456789" },
+          { "key": "access_token", "label": "Access Token", "placeholder": "Dán Access Token..." },
+          { "key": "refresh_token", "label": "Refresh Token (tuỳ chọn)", "placeholder": "Dùng để gia hạn token khi hết hạn" },
+          { "key": "sandbox", "label": "Môi trường Sandbox (0 = thật, 1 = test)", "placeholder": "0" }
+        ],
+        "guide": "Làm 1 lần trên Shopee Open Platform (open.shopee.com):\n1. Tạo ứng dụng Seller In-house App để lấy Partner ID và Partner Key.\n2. Uỷ quyền gian hàng (Shop Authorization) để lấy Shop ID, Access Token và Refresh Token.\n3. Dán các thông tin vào đây và bấm Kết nối.",
+        "guide_url": "https://open.shopee.com/documents"
+      },
+      "tool_meta": {
+        "read": ["shopee_shop_info", "shopee_list_products", "shopee_list_orders"],
+        "write": ["shopee_upload_image", "shopee_update_product", "shopee_refresh_token"],
+        "danger": ["shopee_create_product", "shopee_ship_order"]
+      },
+      "default_perm": "full",
+      "risk": "Mức Chỉ đọc: chỉ xem thông tin shop, sản phẩm và đơn hàng.\n\nMức Toàn quyền: cho phép đăng sản phẩm mới (mặc định UNLIST/ẩn cho an toàn), cập nhật giá/tồn kho và xác nhận giao hàng thật trên Shopee."
+    },
+    {
+      "id": "tiktok-shop",
+      "name": "TikTok Shop & Affiliate (Open API v2)",
+      "icon": "store",
+      "category": "Bán hàng",
+      "description": "Quản lý TikTok Shop & TikTok Affiliate trực tiếp qua TikTok Shop Open API v2: liệt kê/đăng/cập nhật tồn kho & giá sản phẩm, xem đơn hàng, tìm sản phẩm Affiliate, tạo link tiếp thị liên kết và theo dõi hoa hồng.",
+      "status": "ready",
+      "transport": "plugin",
+      "auth": {
+        "type": "apikey",
+        "fields": [
+          { "key": "app_key", "label": "App Key", "placeholder": "Dán App Key từ TikTok Shop Partner Center..." },
+          { "key": "app_secret", "label": "App Secret", "placeholder": "Dán App Secret..." },
+          { "key": "access_token", "label": "Access Token", "placeholder": "Dán Access Token..." },
+          { "key": "shop_cipher", "label": "Shop Cipher (tuỳ chọn, gọi tiktok_shop_list_shops để lấy)", "placeholder": "TTP_..." }
+        ],
+        "guide": "Làm 1 lần trên TikTok Shop Partner Center (partner.tiktokshop.com):\n1. Tạo ứng dụng Custom/Seller hoặc Creator Affiliate để lấy App Key và App Secret.\n2. Uỷ quyền tài khoản shop/creator để nhận Access Token.\n3. Dán vào đây rồi bấm Kết nối (có thể gọi tool tiktok_shop_list_shops để lấy shop_cipher).",
+        "guide_url": "https://partner.tiktokshop.com/docv2"
+      },
+      "tool_meta": {
+        "read": ["tiktok_shop_list_shops", "tiktok_shop_list_products", "tiktok_shop_list_orders", "tiktok_affiliate_search_products", "tiktok_affiliate_orders"],
+        "write": ["tiktok_shop_update_inventory", "tiktok_affiliate_generate_link"],
+        "danger": ["tiktok_shop_create_product"]
+      },
+      "default_perm": "full",
+      "risk": "Mức Chỉ đọc: chỉ xem danh sách shop, sản phẩm, đơn hàng và sản phẩm/hoa hồng Affiliate.\n\nMức Toàn quyền: cho phép đăng sản phẩm mới (mặc định AS_DRAFT/nháp), cập nhật tồn kho/giá và tạo link tiếp thị liên kết trên TikTok Shop."
     }
   ]
 }

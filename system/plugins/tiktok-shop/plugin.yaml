@@ -1,0 +1,19 @@
+name: TikTok Shop & Affiliate (Open API v2)
+name_en: "TikTok Shop & Affiliate (Open API v2)"
+slug: tiktok-shop
+version: 1.0.0
+description: Quản lý TikTok Shop & TikTok Affiliate qua TikTok Shop Open API v2 - xem danh sách shop, liệt kê/đăng/cập nhật tồn kho & giá sản phẩm, xem đơn hàng, tìm sản phẩm Affiliate, tạo link tiếp thị liên kết và xem hoa hồng. Dùng thông tin của kết nối "TikTok Shop & Affiliate".
+description_en: "Manage TikTok Shop & Affiliate via TikTok Shop Open API v2: list authorized shops, search/create/update products & inventory, list orders, search affiliate products, generate affiliate links and view affiliate commissions. Uses credentials from the \"TikTok Shop & Affiliate\" connection."
+author: Fux Manager (bundled)
+enabled: true
+min_mode: full
+tools:
+  - tiktok_shop_list_shops
+  - tiktok_shop_list_products
+  - tiktok_shop_create_product
+  - tiktok_shop_update_inventory
+  - tiktok_shop_list_orders
+  - tiktok_affiliate_search_products
+  - tiktok_affiliate_generate_link
+  - tiktok_affiliate_orders
+hooks: []
