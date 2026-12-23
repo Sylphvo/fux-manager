@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FuxRead-M — AI Agent &amp; Second Brain Workspace</title>
+  <meta name="theme-color" content="#111214">
+  <link rel="icon" href="/static/harbor-logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/static/manifest.json?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/static/css/harbor.css?v=1">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('fuxread.theme');
+        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="hb-shell" id="appShell">
+    <div class="hb-mobile-backdrop" id="mobileBackdrop"></div>
+
+    <!-- Harbor Left Sidebar -->
+    <aside class="hb-sidebar" id="sidebar" aria-label="Workspace navigation">
+      <button type="button" class="hb-ws-switch" id="brainSwitchBtn" title="Chuyển đổi Second Brain">
+        <span class="hb-ws-logo">
+          <img src="/static/harbor-logo.svg" alt="FuxRead-M">
+        </span>
+        <span class="hb-ws-info">
+          <div class="hb-ws-name" id="wsTitle">FuxRead-M</div>
+          <div class="hb-ws-sub" id="wsBrainSub">Switch brain</div>
+        </span>
+        <span class="hb-ws-chev" id="wsChev"></span>
+      </button>
+
+      <div class="hb-nav-scroll" id="sidebarNav"></div>
+
+      <div class="hb-sidebar-foot">
+        <button type="button" class="hb-user-btn" id="userMenuBtn">
+          <span class="hb-avatar accent" id="userAvatar">FX</span>
+          <span class="hb-ws-info">
+            <div class="hb-ws-name" id="userName">Fux Owner</div>
+            <div class="hb-ws-sub" id="userRole">Owner · FuxRead-M</div>
+          </span>
+          <span class="hb-ws-chev" id="userChev"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="hb-main">
+      <!-- Harbor Topbar -->
+      <header class="hb-topbar">
+        <div class="hb-top-left">
+          <button type="button" class="hb-icon-btn" id="sidebarToggle" title="Thu gọn / Mở sidebar" aria-label="Toggle sidebar"></button>
+          <nav class="hb-breadcrumb" id="topbarBreadcrumb" aria-label="Breadcrumb">
+            <span class="crumb-current">Home</span>
+          </nav>
+        </div>
+
+        <div class="hb-top-right">
+          <button type="button" class="hb-search-trigger" id="cmdOpenBtn" title="Tìm kiếm nhanh (Ctrl K)">
+            <span class="search-ico" style="display:inline-flex;flex:0"></span>
+            <span>Search</span>
+            <kbd class="hb-kbd">Ctrl K</kbd>
+          </button>
+
+          <button type="button" class="hb-icon-btn" id="notiBtn" title="Thông báo & Hộp thư nền" aria-label="Notifications">
+            <span class="noti-ico"></span>
+            <span class="hb-bell-dot" id="notiBadge" hidden>0</span>
+          </button>
+
+          <button type="button" class="hb-icon-btn" id="themeBtn" title="Đổi giao diện Sáng / Tối" aria-label="Toggle theme"></button>
+
+          <button type="button" class="hb-btn primary" id="quickNewBtn">
+            <span class="new-ico"></span>
+            <span>New</span>
+            <span class="new-chev"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active View -->
+      <main class="hb-content" id="viewRoot"></main>
+    </div>
+
+    <!-- Mobile Bottom Floating Nav (Harbor Mobile Pattern) -->
+    <nav class="hb-mobile-nav" id="mobileNav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <!-- Popover / Dropdown -->
+  <div class="hb-popover" id="popover" hidden></div>
+
+  <!-- General Modal -->
+  <div class="hb-modal-backdrop" id="modalBackdrop" hidden>
+    <div class="hb-modal" id="modalBox" role="dialog" aria-modal="true">
+      <div class="hb-modal-head">
+        <span id="modalTitle">Modal</span>
+        <button type="button" class="hb-icon-btn" id="modalCloseBtn" aria-label="Đóng"></button>
+      </div>
+      <div class="hb-modal-body" id="modalBody"></div>
+      <div class="hb-modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast Host -->
+  <div class="hb-toasts" id="toastHost" aria-live="polite"></div>
+
+  <!-- App Modules -->
+  <script type="module" src="/static/js/app.js?v=1"></script>
+</body>
+</html>

@@ -1213,44 +1213,32 @@ async def app_version():
     return {"version": _app_version() or "0", "assets": _asset_fps(html)}
 
 
-@app.get("/")
-async def root():
-    html = (DASHBOARD_PATH / "index.html").read_text(encoding="utf-8")
-    # Ép khoá cache của MỌI file .js/.css theo phiên bản app. Trước đây mỗi file có ?v=NN
-    # gõ tay, và suốt hàng chục bản không ai nhớ tăng console.js?v=72 nên trình duyệt cứ
-    # dùng console.js CŨ trong cache - máy chủ cập nhật thật mà giao diện đóng băng, mọi
-    # sửa đổi frontend trở nên vô hình. Gắn phiên bản vào đây thì mỗi lần bump là tự bể cache.
+def _render_dashboard_html(filename: str) -> HTMLResponse:
+    target = DASHBOARD_PATH / filename
+    if not target.exists():
+        target = DASHBOARD_PATH / "index.html"
+    html = target.read_text(encoding="utf-8")
     ver = _app_version() or "0"
-    # Vân tay tính TRƯỚC khi đổi `?v=` - regex tìm theo `?v=` nên thứ tự này bắt buộc.
     fps = _asset_fps(html)
-    # Khoá cache theo VÂN TAY TỪNG FILE, không theo số phiên bản chung.
-    #
-    # Trước đây mọi file mang `?v=<phiên bản app>`, nên bump VERSION là 42 URL đổi MỘT LƯỢT
-    # dù phần lớn file không hề sửa. Cộng với `max-age=31536000, immutable` ở middleware trên,
-    # mỗi bản cập nhật bắt trình duyệt tải lại trọn bộ tài sản tĩnh - đúng câu người dùng báo
-    # 06/09: "update Javis xong nó load vào chậm". Sửa một dòng lỗi chính tả trong console.js
-    # không có lý do gì bắt tải lại cả graph.js lẫn lucide-icons.js.
-    #
-    # `fps` ngay dòng trên đã có sẵn crc32 từng file (dùng cho freshness.js), nên đổi khoá
-    # sang nó là miễn phí. File nào thật sự đổi mới đổi URL; file không đổi giữ nguyên cache.
-    # Rơi về `ver` khi không băm được (file lạ, lỗi đọc) - thà bể cache còn hơn phục vụ đồ cũ.
     html = re.sub(r'(/static/([\w./-]+\.(?:js|css)))\?v=[\w.]+',
                   lambda m: m.group(1) + "?v=" + (fps.get(m.group(2)) or ver), html)
-    # /brand-logo cũng phải bể cache theo phiên bản. Nó KHÔNG nằm dưới /static nên không lọt
-    # vào regex trên, và nó được phục vụ kèm max-age=60 - nghĩa là đổi logo mặc định trong
-    # một bản cập nhật xong người dùng vẫn thấy logo cũ cho tới khi tự bấm Ctrl+Shift+R.
-    # Con số `?v=` trong index.html trước đây gõ tay, và đúng như mọi con số gõ tay khác,
-    # nó đứng yên ở 5 qua hàng chục bản.
     html = html.replace("/brand-logo?v=5", "/brand-logo?v=" + ver).replace(
         'src="/brand-logo"', 'src="/brand-logo?v=' + ver + '"')
-    # Nhúng phiên bản + vân tay vào chính trang. index.html luôn tải mới (no-store) nên khối
-    # này LUÔN đúng, kể cả khi mọi file JS quanh nó đã cũ - đó chính là điểm tựa để
-    # freshness.js phát hiện ra chuyện đó.
     moc = ('<script id="javis-fresh" type="application/json">'
            + json.dumps({"version": ver, "assets": fps}, ensure_ascii=False)
            + "</script>\n</head>")
     html = html.replace("</head>", moc, 1)
     return HTMLResponse(html, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
+
+
+@app.get("/")
+async def root():
+    return _render_dashboard_html("harbor.html")
+
+
+@app.get("/classic")
+async def classic_dashboard():
+    return _render_dashboard_html("index.html")
 
 
 @app.post("/stop")
